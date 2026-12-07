@@ -1,3 +1,6 @@
+Dec 07, 2026
+  samples are loaded for the primary reference assembly (GRCr8) instead of hard-coded mRatBN7.2
+
 Oct 23, 2026
   migrated to postgres; updated dependencies
 

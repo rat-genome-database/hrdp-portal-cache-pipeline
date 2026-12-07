@@ -96,9 +96,8 @@ public class HrdpPortalManager {
                 List<Term> childOntIds = dao.getAllActiveTermDescendants(parentOntId);
 //                List<Strain>subStrains = strainDAO.getSubStrainsByType(str.getSymbol());
                 int phenoRecCount = dao.getRecordCountForTerm(parentOntId, 3);
-                //remove when we have grcr8 variants
-                List<Sample> parentSamples = dao.getSamplesByStrainRgdIdAndMapKey(str.getRgdId(), 372);
-//                List<Sample> parentSamples = sampleDAO.getSamplesByStrainRgdIdAndMapKey(str.getRgdId(), mapKey.getKey());
+                // samples of the primary reference assembly, the one hrdpController sends to Variant Visualizer
+                List<Sample> parentSamples = dao.getSamplesByStrainRgdIdAndMapKey(str.getRgdId(), mapKey.getKey());
                 boolean hasPhenominer = false;
                 boolean hasVariantVisualizer = false;
                 boolean childHasPhenominer = false;
@@ -153,9 +152,7 @@ public class HrdpPortalManager {
                         int childStrainId = dao.getStrainRgdIdByTaglessStrainSymbolNew(childId.getTerm());
                         if(childStrainId!=0) {
 //                            int strainId = childStr.getRgdId();
-                            //remove when we have grcr8 variants
-                            List<Sample> childSamples = dao.getSamplesByStrainRgdIdAndMapKey(childStrainId, 372);
-//                            List<Sample> childSamples = sampleDAO.getSamplesByStrainRgdIdAndMapKey(childStrainId, mapKey.getKey());
+                            List<Sample> childSamples = dao.getSamplesByStrainRgdIdAndMapKey(childStrainId, mapKey.getKey());
                             if (childSamples != null) {
                                 allChildSamples.addAll(childSamples);
                             }
